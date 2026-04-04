@@ -1,3 +1,7 @@
 spring:
   application:
     name: telegram-bot-orchestrator
+
+verify-bot:
+  name: VerifyBot
+  token: ${VERIFYBOT_BOTTOKEN}
