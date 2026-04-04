@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface CommandHandler {
 
-  List<PartialBotApiMethod<? extends Serializable>> handle(String chatId, String message );
+  List<PartialBotApiMethod<? extends Serializable>> handle(Long chatId, String message );
 
   UserState operatedBotState( );
 
