@@ -9,6 +9,7 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
+import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 
 @Component
 @RequiredArgsConstructor
@@ -25,6 +26,12 @@ public class TextUpdateHandler implements UpdateHandler {
   public List<PartialBotApiMethod<? extends Serializable>> handle(ProcessedUpdate update) {
     Long chatId = update.getChatId();
     String messageText = update.getText();
-    return List.of();
+
+    SendMessage response = SendMessage.builder()
+      .chatId(chatId.toString())
+      .text("Hola, recibí tu mensaje")
+      .build();
+
+    return List.of(response);
   }
 }
