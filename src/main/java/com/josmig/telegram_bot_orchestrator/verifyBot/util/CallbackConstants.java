@@ -7,6 +7,7 @@ public class CallbackConstants {
 
   // CALLBACKS QUIZ
   public static final String START_QUIZ = "INICIAR_CUESTIONARIO";
+  public static final String BACK_TO_MENU = "BACK_TO_MENU";
 
   // CALLBACKS GUIDE
   public static final String GUIDE_1 = "GUIDE_1";

@@ -1,10 +1,14 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.impl;
 
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.BACK_TO_MENU;
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.START_QUIZ;
 
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.ProcessedUpdate;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserState;
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.WelcomeMessageProvider;
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
+import com.josmig.telegram_bot_orchestrator.verifyBot.service.IUserService;
 import java.io.Serializable;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -18,30 +22,28 @@ import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
 public class StartCommandHandler implements CommandHandler {
 
   private final WelcomeMessageProvider welcomeMessageProvider;
+  private final IUserService iUserService;
 
   @Override
-  public List<PartialBotApiMethod<? extends Serializable>> handle(Long chatId, String message) {
-    log.info("Iniciando flujo de bienvenida para usuario: {}", chatId);
-    log.debug("Mensaje recibido: {}", message);
+  public List<PartialBotApiMethod<? extends Serializable>> handle(Long telegramId, String message) {
+    log.info("Iniciando flujo de bienvenida para usuario: {}", telegramId);
 
+    if (BACK_TO_MENU.equals(message)) {
+      log.info("[StartHandler] Usuario {} regreso al menu principal", telegramId);
+      iUserService.updateState(telegramId, UserStateEnum.START);
+      return welcomeMessageProvider.backToMenu(telegramId);
+    }
 
-    List<PartialBotApiMethod<? extends Serializable>> welcomeMessage = welcomeMessageProvider.welcomeMessage(chatId);
-
-    log.debug("Mensaje de bienvenida generado: {}", welcomeMessage.getFirst());
-    log.debug("Menú generado para el usuario");
-
-    return welcomeMessage;
+    return welcomeMessageProvider.welcomeMessage(telegramId);
   }
 
   @Override
-  public UserState operatedBotState() {
-    return UserState.START;
+  public UserStateEnum operatedBotState() {
+    return UserStateEnum.START;
   }
 
   @Override
   public List<String> operatedCallBackQuery() {
-    return List.of(
-      START_QUIZ
-    );
+    return List.of(START_QUIZ, BACK_TO_MENU);
   }
 }
