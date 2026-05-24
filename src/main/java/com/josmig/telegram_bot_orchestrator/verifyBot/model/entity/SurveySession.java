@@ -14,7 +14,7 @@ public class SurveySession {
 
   @ManyToOne
   @JoinColumn(name = "user_id", nullable = false)
-  private Users user;
+  private User user;
 
   @Column(name = "started_at", nullable = false)
   private OffsetDateTime startedAt;
