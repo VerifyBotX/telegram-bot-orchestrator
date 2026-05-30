@@ -14,8 +14,8 @@ public class TelegramMessageBuilder {
     this.message.setParseMode(ParseMode.MARKDOWN);
   }
 
-  public static TelegramMessageBuilder forChatId(String chatId ) {
-    return new TelegramMessageBuilder( chatId );
+  public static TelegramMessageBuilder forChatId(String chatId) {
+    return new TelegramMessageBuilder(chatId);
   }
 
   public static TelegramMessageBuilder forUser(String chatId) {

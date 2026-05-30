@@ -8,9 +8,9 @@ import java.util.List;
 
 public interface CommandHandler {
 
-  List<PartialBotApiMethod<? extends Serializable>> handle(Long telegramId, String message );
+  List<PartialBotApiMethod<? extends Serializable>> handle(Long telegramId, String message);
 
-  UserStateEnum operatedBotState( );
+  UserStateEnum operatedBotState();
 
-  List<String> operatedCallBackQuery( );
+  List<String> operatedCallBackQuery();
 }

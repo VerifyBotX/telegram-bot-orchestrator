@@ -14,7 +14,7 @@ import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 public class WelcomeMessageProvider {
 
   public List<PartialBotApiMethod<? extends Serializable>> backToMenu(Long telegramId) {
-    return List.of( buildMenuMessage(telegramId));
+    return List.of(buildMenuMessage(telegramId));
   }
 
   public List<PartialBotApiMethod<? extends Serializable>> welcomeMessage(Long telegramId) {
