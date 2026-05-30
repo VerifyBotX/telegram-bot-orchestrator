@@ -26,13 +26,13 @@ public class Bot extends TelegramLongPollingBot {
   }
 
   @Override
-  public String getBotToken( ) {
+  public String getBotToken() {
     return botConfiguration.getToken();
   }
 
   @Override
   public void onUpdateReceived(Update update) {
-    log.info("Nuevo mensaje recibido, mensajeId={}", update.getUpdateId());
+    log.info("Nuevo mensaje recibido...");
     List<PartialBotApiMethod<?>> responses = botFacade.processUpdate(update);
     for(PartialBotApiMethod<?> response : responses) {
       try {

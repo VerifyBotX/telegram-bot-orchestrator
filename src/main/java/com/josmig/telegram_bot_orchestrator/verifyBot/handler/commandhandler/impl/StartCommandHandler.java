@@ -3,8 +3,6 @@ package com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.im
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.BACK_TO_MENU;
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.START_QUIZ;
 
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.ProcessedUpdate;
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserState;
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.WelcomeMessageProvider;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
@@ -26,10 +24,10 @@ public class StartCommandHandler implements CommandHandler {
 
   @Override
   public List<PartialBotApiMethod<? extends Serializable>> handle(Long telegramId, String message) {
-    log.info("Iniciando flujo de bienvenida para usuario: {}", telegramId);
+    log.info("---- START ----");
 
     if (BACK_TO_MENU.equals(message)) {
-      log.info("[StartHandler] Usuario {} regreso al menu principal", telegramId);
+      log.info("---- MENU PRINCIPAL ----");
       iUserService.updateState(telegramId, UserStateEnum.START);
       return welcomeMessageProvider.backToMenu(telegramId);
     }

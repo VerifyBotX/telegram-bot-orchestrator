@@ -19,7 +19,6 @@ import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
 public class CallbackQueryUpdateHandler implements UpdateHandler {
 
   private final CallbackResolver callbackResolver;
-  private final UserServiceImpl userService;
 
   @Override
   public boolean supports(ProcessedUpdate update) {
@@ -28,10 +27,6 @@ public class CallbackQueryUpdateHandler implements UpdateHandler {
 
   @Override
   public List<PartialBotApiMethod<? extends Serializable>> handle(ProcessedUpdate update) {
-    log.info("Callback recibido...");
-    String callbackData = update.getCallbackData();
-    Long telegramId = update.getChatId();
-    userService.findOrCreateUser(telegramId);
-    return List.of();
+    return callbackResolver.resolveCallback(update);
   }
 }
