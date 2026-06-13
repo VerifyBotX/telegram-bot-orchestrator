@@ -1,15 +1,15 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.messages;
 
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.FINAL_MESSAGE_GUIDE;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_1_CONTENT;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_1_INTRO;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_1_SOURCES;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_2_CONTENT;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_2_SOURCES;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_3_CONTENT;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_3_SOURCES;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_4_CONTENT;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.GuideTexts.GUIDE_4_SOURCES;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.FINAL_MESSAGE_GUIDE;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_1_CONTENT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_1_INTRO;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_1_SOURCES;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_2_CONTENT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_2_SOURCES;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_3_CONTENT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_3_SOURCES;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_4_CONTENT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.GuideTexts.GUIDE_4_SOURCES;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.builder.MenuBuilder;
 import com.josmig.telegram_bot_orchestrator.verifyBot.builder.TelegramMessageBuilder;
@@ -21,6 +21,19 @@ import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 
 @Component
 public class GuideMessageProvider {
+
+  public List<PartialBotApiMethod<? extends Serializable>> buildGuide(
+    String telegramId,
+    int guideNumber) {
+
+    return switch (guideNumber) {
+      case 1 -> buildGuide1(telegramId);
+      case 2 -> buildGuide2(telegramId);
+      case 3 -> buildGuide3(telegramId);
+      case 4 -> buildGuide4(telegramId);
+      default -> throw new IllegalArgumentException();
+    };
+  }
 
   public List<PartialBotApiMethod<? extends Serializable>> buildGuide1(String telegramId) {
 

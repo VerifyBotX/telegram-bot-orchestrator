@@ -1,6 +1,10 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.impl;
 
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.*;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_PREFIX;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_1;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_2;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_3;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_4;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.GuideMessageProvider;
@@ -19,13 +23,20 @@ public class GuideCommandHandler implements CommandHandler {
 
   @Override
   public List<PartialBotApiMethod<? extends Serializable>> handle(Long telegramId, String message) {
-    return switch (message) {
-          case GUIDE_1 -> guideMessageProvider.buildGuide1(String.valueOf(telegramId));
-          case GUIDE_2 -> guideMessageProvider.buildGuide2(String.valueOf(telegramId));
-          case GUIDE_3 -> guideMessageProvider.buildGuide3(String.valueOf(telegramId));
-          case GUIDE_4 -> guideMessageProvider.buildGuide4(String.valueOf(telegramId));
-          default -> throw new IllegalArgumentException("Callback desconocido: " + message);
-        };
+    if (message.startsWith(GUIDE_PREFIX)) {
+
+      int guideNumber = Integer.parseInt(
+        message.substring(GUIDE_PREFIX.length())
+      );
+
+      return guideMessageProvider.buildGuide(
+        String.valueOf(telegramId),
+        guideNumber
+      );
+    }
+    throw new IllegalArgumentException(
+      "Callback desconocido: " + message
+    );
   }
 
   @Override

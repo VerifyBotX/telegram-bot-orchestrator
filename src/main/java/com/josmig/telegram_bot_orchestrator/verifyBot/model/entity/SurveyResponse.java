@@ -1,8 +1,13 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.model.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.OffsetDateTime;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "survey_response",
   uniqueConstraints = @UniqueConstraint(columnNames = {"session_id", "question_id"}))

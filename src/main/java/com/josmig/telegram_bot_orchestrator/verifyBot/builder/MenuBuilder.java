@@ -1,15 +1,28 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.builder;
 
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.BACK_TO_MENU;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.GUIDE_1;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.GUIDE_2;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.GUIDE_3;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.GUIDE_4;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.START_QUIZ;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.SURVEY;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.OPEN_NAME_SETTINGS;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.VERIFY_NEWS;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.READ_GUIDE_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.START_QUIZ_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.VERIFY_NEWS_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.OPEN_NAME_SETTINGS_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.SURVEY_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.NEXT_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.BACK_TO_MENU_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.VERY_SATISFIED_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.SATISFIED_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.NEUTRAL_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.ButtonTexts.UNSATISFIED_TEXT;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.BACK_TO_MENU;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_1;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.NEUTRAL;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.OPEN_NAME_SETTINGS;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.SATISFIED;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.START_QUIZ;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.SURVEY;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.UNSATISFIED;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.VERY_SATISFIED;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.VERIFY_NEWS;
 
+import com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 
 public class MenuBuilder {
@@ -17,41 +30,43 @@ public class MenuBuilder {
   private MenuBuilder() {
   }
 
-  private static final String SIGUIENTE = "Siguiente";
-
   public static InlineKeyboardMarkup mainMenu() {
     return TelegramKeyboardBuilder.newKeyboard()
         .addRow()
-        .addButton("📝 Realizar cuestionario", START_QUIZ)
+        .addButton(START_QUIZ_TEXT, START_QUIZ)
         .addRow()
-        .addButton("📖 Leer guía", GUIDE_1)
+        .addButton(READ_GUIDE_TEXT, GUIDE_1)
         .addRow()
-        .addButton("🔍 Verificar noticia", VERIFY_NEWS)
+        .addButton(VERIFY_NEWS_TEXT, VERIFY_NEWS)
         .addRow()
-        .addButton("📊 Realizar encuesta de satisfacción", SURVEY)
+        .addButton(SURVEY_TEXT, SURVEY)
         .addRow()
-        .addButton("⚙️ Configuración", OPEN_NAME_SETTINGS)
+        .addButton(OPEN_NAME_SETTINGS_TEXT, OPEN_NAME_SETTINGS)
         .build();
   }
 
   public static InlineKeyboardMarkup guide(int number) {
-    String callback = switch (number) {
-      case 2 -> GUIDE_2;
-      case 3 -> GUIDE_3;
-      case 4 -> GUIDE_4;
-      default -> throw new IllegalArgumentException("Número de guía inválido: " + number);
-    };
-
     return TelegramKeyboardBuilder.newKeyboard()
       .addRow()
-      .addButton(SIGUIENTE, callback)
+      .addButton(NEXT_TEXT, CallbackConstants.guide(number))
       .build();
   }
 
   public static InlineKeyboardMarkup backToMainMenuButton() {
     return TelegramKeyboardBuilder.newKeyboard()
       .addRow()
-      .addButton("⬅️ Volver al menú", BACK_TO_MENU)
+      .addButton(BACK_TO_MENU_TEXT, BACK_TO_MENU)
+      .build();
+  }
+
+  public static InlineKeyboardMarkup likertScale() {
+    return TelegramKeyboardBuilder.newKeyboard()
+      .addRow()
+      .addButton(VERY_SATISFIED_TEXT, VERY_SATISFIED)
+      .addButton(SATISFIED_TEXT, SATISFIED)
+      .addRow()
+      .addButton(NEUTRAL_TEXT, NEUTRAL)
+      .addButton(UNSATISFIED_TEXT, UNSATISFIED)
       .build();
   }
 }
