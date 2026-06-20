@@ -6,15 +6,17 @@ spring:
     url: jdbc:postgresql://localhost:5431/verifybot-db
     username: userbot
     password: passbot
-    # JPA properties
-    jpa:
-      hibernate:
-        ddl-auto: validate
-      show-sql: true
-      database: postgresql
-      database-platform: org.hibernate.dialect.PostgreSQLDialect
-      open-in-view: false
-      generate-ddl: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    generate-ddl: false
+  sql:
+    init:
+      mode: always
 
 verify-bot:
   name: VerifyBot
