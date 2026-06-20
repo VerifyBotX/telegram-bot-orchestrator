@@ -1,7 +1,7 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.impl;
 
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.BACK_TO_MENU;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.CallbackConstants.START_QUIZ;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.BACK_TO_MENU;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.START_QUIZ;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.WelcomeMessageProvider;

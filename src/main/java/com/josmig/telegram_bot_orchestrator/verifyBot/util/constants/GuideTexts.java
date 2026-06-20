@@ -1,4 +1,4 @@
-package com.josmig.telegram_bot_orchestrator.verifyBot.util;
+package com.josmig.telegram_bot_orchestrator.verifyBot.util.constants;
 
 public final class GuideTexts {
 
