@@ -5,7 +5,6 @@ import com.josmig.telegram_bot_orchestrator.verifyBot.builder.TelegramMessageBui
 import java.io.Serializable;
 import java.util.List;
 
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.UserDTO;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;

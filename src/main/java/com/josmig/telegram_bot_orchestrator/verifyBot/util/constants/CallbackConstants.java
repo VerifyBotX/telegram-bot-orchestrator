@@ -5,8 +5,11 @@ public class CallbackConstants {
   private CallbackConstants() {
   }
 
-  // CALLBACKS QUIZ
-  public static final String START_QUIZ = "INICIAR_CUESTIONARIO";
+  // CALLBACKS QUIZ ANSWER
+  public static final String START_QUIZ = "START_QUIZ";
+  public static final String QUIZ_ANSWER_PREFIX = "QUIZ_ANSWER_";
+  public static final String QUIZ_FALSE = "QUIZ_FALSE";
+  public static final String QUIZ_TRUE = "QUIZ_TRUE";
   public static final String BACK_TO_MENU = "BACK_TO_MENU";
 
   // CALLBACKS GUIDE

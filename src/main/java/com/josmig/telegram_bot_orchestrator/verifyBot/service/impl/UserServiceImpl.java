@@ -1,7 +1,7 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.service.impl;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.mapper.UserMapper;
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.UserDTO;
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.records.UserDTO;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.entity.User;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
 import com.josmig.telegram_bot_orchestrator.verifyBot.repository.IUserRepository;

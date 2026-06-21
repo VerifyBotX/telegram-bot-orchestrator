@@ -1,4 +1,4 @@
-package com.josmig.telegram_bot_orchestrator.verifyBot.model.dto;
+package com.josmig.telegram_bot_orchestrator.verifyBot.model.records;
 
 import java.util.Optional;
 

@@ -9,7 +9,7 @@ import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.Call
 import com.josmig.telegram_bot_orchestrator.verifyBot.builder.MenuBuilder;
 import com.josmig.telegram_bot_orchestrator.verifyBot.builder.TelegramMessageBuilder;
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.SurveyProgressDTO;
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.records.SurveyProgressDTO;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
 import com.josmig.telegram_bot_orchestrator.verifyBot.service.ISurveyService;
 import com.josmig.telegram_bot_orchestrator.verifyBot.service.IUserService;

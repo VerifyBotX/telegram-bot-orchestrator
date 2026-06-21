@@ -1,100 +1,90 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.messages;
 
-import lombok.RequiredArgsConstructor;
+import com.josmig.telegram_bot_orchestrator.verifyBot.builder.MenuBuilder;
+import com.josmig.telegram_bot_orchestrator.verifyBot.builder.TelegramMessageBuilder;
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.records.QuizQuestionDTO;
+import java.util.List;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 
-import java.util.List;
-
 @Component
-@RequiredArgsConstructor
 public class QuizMessageBuilder {
 
-  //public SendMessage buildQuestionMessage(User user, String questionText, int questionNumber) {
-  //  return TelegramMessageBuilder.forUser(user)
-  //    .withText(questionText)
-  //    .withReplyMarkup(MenuBuilder.menuOneQuiz(questionNumber))
-  //    .build();
-  //}
-//
-  //public List<SendMessage> buildIntroMessages(User user, SendMessage firstQuestion) {
-  //  SendMessage intro = TelegramMessageBuilder.forUser(user)
-  //    .withText("📢 ¿Qué tan bueno eres detectando Noticias Falsas? 🎭")
-  //    .build();
-//
-  //  SendMessage instructions = TelegramMessageBuilder.forUser(user)
-  //    .withText("📌 Te haré 5 preguntas con opciones. ¡Vamos! 🚀")
-  //    .build();
-//
-  //  return List.of(intro, instructions, firstQuestion);
-  //}
-//
-  //public SendMessage buildFinishedMessage(User user) {
-  //  int percentage = user.getScore() * 100 / 5;
-  //  String emoji = percentage >= 50 ? "😊" : "😢";
-//
-  //  return TelegramMessageBuilder.forUser(user)
-  //    .withText(String.format("""
-  //                      🎉 ¡Has terminado el cuestionario!
-  //                      Tu puntuación es: %s%% %s
-  //                      Gracias por participar. 👏
-  //                      """, percentage, emoji))
-  //    .withReplyMarkup(MenuBuilder.backToMainMenuButton())
-  //    .build();
-  //}
-//
-  //public List<SendMessage> buildNameSettingsMenuMessage(User user) {
-  //  SendMessage intro = TelegramMessageBuilder.forUser(user)
-  //    .withText("🛠 Estás en el menú de configuración.")
-  //    .build();
-//
-  //  SendMessage instruction = TelegramMessageBuilder.forUser(user)
-  //    .withText("🔤 Puedes actualizar tu nombre para que no aparezca como tu ID.")
-  //    .build();
-//
-  //  SendMessage question = TelegramMessageBuilder.forUser(user)
-  //    .withText("👇 ¿Qué deseas hacer?")
-  //    .withReplyMarkup(MenuBuilder.buildChangeNameMenu())
-  //    .build();
-//
-  //  return List.of(intro, instruction, question);
-  //}
-//
-  //public List<SendMessage> buildRequestNameInputMessages(User user) {
-  //  SendMessage intro = TelegramMessageBuilder.forUser(user)
-  //    .withText("📝 Por favor, envíame tu nuevo nombre.")
-  //    .build();
-//
-  //  SendMessage nameExample = TelegramMessageBuilder.forUser(user)
-  //    .withText("(Ejemplo: Juan Pérez)")
-  //    .build();
-//
-  //  return List.of(intro, nameExample);
-  //}
-//
-  //public List<SendMessage> buildNameUpdatedConfirmation(User user, String newName) {
-  //  SendMessage intro = TelegramMessageBuilder.forUser(user)
-  //    .withText("✅ ¡Perfecto! Tu nombre ha sido actualizado a " + newName)
-  //    .build();
-//
-  //  SendMessage nameExample = TelegramMessageBuilder.forUser(user)
-  //    .withText("👤 Ahora aparecerás con este nombre en futuras interacciones.")
-  //    .withReplyMarkup(MenuBuilder.backToMainMenuButton())
-  //    .build();
-//
-  //  return List.of(intro, nameExample);
-  //}
-//
-  //public List<SendMessage> buildNameChangeCancelledMessage(User user) {
-  //  SendMessage cancelled = TelegramMessageBuilder.forUser(user)
-  //    .withText("❌ No se realizó ningún cambio de nombre.")
-  //    .build();
-//
-  //  SendMessage back = TelegramMessageBuilder.forUser(user)
-  //    .withText("🔙 Has vuelto al menú principal.")
-  //    .withReplyMarkup(MenuBuilder.backToMainMenuButton())
-  //    .build();
-//
-  //  return List.of(cancelled, back);
-  //}
+  public List<SendMessage> buildIntroMessages(Long telegramId, QuizQuestionDTO firstQuestion) {
+    SendMessage intro = TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+      .withText("¿Qué tan bueno eres detectando noticias falsas?")
+      .build();
+
+    SendMessage instructions = TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+      .withText(
+        "Te mostraré " + firstQuestion.totalQuestions()
+          + " noticias. Indica si cada una es verdadera o falsa."
+      )
+      .build();
+
+    return List.of(intro, instructions, buildQuestionMessage(telegramId, firstQuestion));
+  }
+
+  public SendMessage buildQuestionMessage(Long telegramId, QuizQuestionDTO question) {
+    String questionText = """
+      Pregunta %d de %d
+
+      %s
+
+      %s
+      """.formatted(
+      question.questionNumber(),
+      question.totalQuestions(),
+      escapeMarkdown(question.title()),
+      escapeMarkdown(question.content())
+    );
+
+    return TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+      .withText(questionText)
+      .withReplyMarkup(MenuBuilder.quizAnswer(question.newsId()))
+      .build();
+  }
+
+  public SendMessage buildAnswerFeedback(Long telegramId, boolean correct) {
+    return TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+      .withText(correct ? "Respuesta correcta." : "Respuesta incorrecta.")
+      .build();
+  }
+
+  public SendMessage buildFinishedMessage(
+    Long telegramId,
+    int scoreCorrect,
+    int totalQuestions
+  ) {
+    int percentage = totalQuestions == 0 ? 0 : scoreCorrect * 100 / totalQuestions;
+    String result = percentage >= 50 ? "Buen trabajo." : "Sigue practicando.";
+
+    return TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+      .withText("""
+        Has terminado el cuestionario.
+        Resultado: %d de %d respuestas correctas (%d%%).
+        %s
+        """.formatted(scoreCorrect, totalQuestions, percentage, result))
+      .withReplyMarkup(MenuBuilder.backToMainMenuButton())
+      .build();
+  }
+
+  public SendMessage buildErrorMessage(Long telegramId, String detail) {
+    return TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+      .withText("No pude continuar el cuestionario. " + escapeMarkdown(detail))
+      .withReplyMarkup(MenuBuilder.backToMainMenuButton())
+      .build();
+  }
+
+  private String escapeMarkdown(String text) {
+    if (text == null) {
+      return "";
+    }
+    return text
+      .replace("\\", "\\\\")
+      .replace("_", "\\_")
+      .replace("*", "\\*")
+      .replace("[", "\\[")
+      .replace("`", "\\`");
+  }
 }

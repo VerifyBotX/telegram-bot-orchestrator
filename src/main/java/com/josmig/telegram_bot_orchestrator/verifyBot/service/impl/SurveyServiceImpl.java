@@ -1,6 +1,6 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.service.impl;
 
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.SurveyProgressDTO;
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.records.SurveyProgressDTO;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.entity.AnswerScale;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.entity.SurveyQuestion;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.entity.SurveyResponse;

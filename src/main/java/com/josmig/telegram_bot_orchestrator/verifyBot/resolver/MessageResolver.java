@@ -1,7 +1,7 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.resolver;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.UserDTO;
+import com.josmig.telegram_bot_orchestrator.verifyBot.model.records.UserDTO;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
