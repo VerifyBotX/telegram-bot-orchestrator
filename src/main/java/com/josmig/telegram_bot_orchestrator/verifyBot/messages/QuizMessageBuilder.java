@@ -1,5 +1,6 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.messages;
 
+import com.josmig.telegram_bot_orchestrator.verifyBot.builder.TelegramMessageBuilder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
@@ -17,18 +18,17 @@ public class QuizMessageBuilder {
   //    .build();
   //}
 //
-  //public List<SendMessage> buildIntroMessages(User user, SendMessage firstQuestion) {
-  //  SendMessage intro = TelegramMessageBuilder.forUser(user)
-  //    .withText("📢 ¿Qué tan bueno eres detectando Noticias Falsas? 🎭")
-  //    .build();
-//
-  //  SendMessage instructions = TelegramMessageBuilder.forUser(user)
-  //    .withText("📌 Te haré 5 preguntas con opciones. ¡Vamos! 🚀")
-  //    .build();
-//
-  //  return List.of(intro, instructions, firstQuestion);
-  //}
-//
+  public List<SendMessage> buildIntroMessages(String telegramId, SendMessage firstQuestion) {
+    SendMessage intro = TelegramMessageBuilder.forUser(telegramId)
+      .withText("📢 ¿Qué tan bueno eres detectando Noticias Falsas? 🎭")
+      .build();
+
+    SendMessage instructions = TelegramMessageBuilder.forUser(telegramId)
+      .withText("📌 Te haré 5 preguntas con opciones. ¡Vamos! 🚀")
+      .build();
+    return List.of(intro, instructions, firstQuestion);
+  }
+
   //public SendMessage buildFinishedMessage(User user) {
   //  int percentage = user.getScore() * 100 / 5;
   //  String emoji = percentage >= 50 ? "😊" : "😢";
