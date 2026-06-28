@@ -1,7 +1,6 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.impl;
 
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.BACK_TO_MENU;
-import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.START_QUIZ;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.WelcomeMessageProvider;
@@ -42,6 +41,6 @@ public class StartCommandHandler implements CommandHandler {
 
   @Override
   public List<String> operatedCallBackQuery() {
-    return List.of(START_QUIZ, BACK_TO_MENU);
+    return List.of(BACK_TO_MENU);
   }
 }

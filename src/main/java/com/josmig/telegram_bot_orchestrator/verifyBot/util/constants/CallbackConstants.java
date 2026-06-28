@@ -7,6 +7,9 @@ public class CallbackConstants {
 
   // CALLBACKS QUIZ
   public static final String START_QUIZ = "INICIAR_CUESTIONARIO";
+  public static final String QUIZ_ANSWER_PREFIX = "QUIZ_ANSWER:";
+  public static final String QUIZ_TRUE = "TRUE";
+  public static final String QUIZ_FALSE = "FALSE";
   public static final String BACK_TO_MENU = "BACK_TO_MENU";
 
   // CALLBACKS GUIDE
@@ -31,5 +34,9 @@ public class CallbackConstants {
 
   public static String guide(int number) {
     return GUIDE_PREFIX + number;
+  }
+
+  public static String quizAnswer(Long newsId, boolean answer) {
+    return QUIZ_ANSWER_PREFIX + newsId + ":" + (answer ? QUIZ_TRUE : QUIZ_FALSE);
   }
 }
