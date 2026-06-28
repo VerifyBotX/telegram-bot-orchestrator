@@ -59,6 +59,14 @@ public class MenuBuilder {
       .build();
   }
 
+  public static InlineKeyboardMarkup quizAnswerOptions(Long newsId) {
+    return TelegramKeyboardBuilder.newKeyboard()
+      .addRow()
+      .addButton("Real", CallbackConstants.quizAnswer(newsId, true))
+      .addButton("Falsa", CallbackConstants.quizAnswer(newsId, false))
+      .build();
+  }
+
   public static InlineKeyboardMarkup likertScale() {
     return TelegramKeyboardBuilder.newKeyboard()
       .addRow()

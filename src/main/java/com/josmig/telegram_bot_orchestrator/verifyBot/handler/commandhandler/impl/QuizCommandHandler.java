@@ -1,6 +1,9 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.impl;
 
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.START_QUIZ;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.QUIZ_ANSWER_PREFIX;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.QUIZ_FALSE;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.QUIZ_TRUE;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.QuizMessageBuilder;
@@ -32,7 +35,7 @@ public class QuizCommandHandler implements CommandHandler {
       if (START_QUIZ.equals(callbackData)) {
         QuizQuestionDTO firstQuestion = quizService.startQuiz(telegramId);
         userService.updateState(telegramId, UserStateEnum.PLAYING_QUIZ);
-        return new ArrayList<>(quizMessageBuilder.buildIntroMessages(String.valueOf(telegramId), firstQuestion));
+        return new ArrayList<>(quizMessageBuilder.buildIntroMessages(telegramId, firstQuestion));
       }
 
       ParsedQuizAnswer parsedAnswer = parseAnswer(callbackData);
@@ -81,7 +84,7 @@ public class QuizCommandHandler implements CommandHandler {
 
   @Override
   public List<String> operatedCallBackQuery() {
-    return List.of();
+    return List.of(START_QUIZ, QUIZ_ANSWER_PREFIX);
   }
 
   private ParsedQuizAnswer parseAnswer(String callback) {

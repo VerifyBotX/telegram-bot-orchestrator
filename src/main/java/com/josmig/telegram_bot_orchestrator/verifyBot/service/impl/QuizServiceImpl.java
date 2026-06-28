@@ -12,6 +12,7 @@ import com.josmig.telegram_bot_orchestrator.verifyBot.repository.IQuizSessionRep
 import com.josmig.telegram_bot_orchestrator.verifyBot.repository.IUserRepository;
 import com.josmig.telegram_bot_orchestrator.verifyBot.service.IQuizService;
 import jakarta.transaction.Transactional;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -29,15 +30,21 @@ public class QuizServiceImpl implements IQuizService {
   @Override
   @Transactional
   public QuizQuestionDTO startQuiz(Long telegramId) {
+    long availableQuestions = newsVerificationRepository.count();
+    if (availableQuestions == 0) {
+      throw new IllegalStateException("No hay noticias disponibles");
+    }
+
+    int totalQuestions = (int) Math.min(TOTAL_QUESTIONS, availableQuestions);
     NewsVerification firstQuestion = newsVerificationRepository
       .findRandomNews()
       .orElseThrow(() -> new IllegalStateException("No hay noticias disponibles"));
 
     abandonActiveSession(telegramId);
     User user = getOrCreateUser(telegramId);
-    quizSessionRepository.save(QuizSession.start(user, TOTAL_QUESTIONS));
+    quizSessionRepository.save(QuizSession.start(user, totalQuestions));
 
-    return toQuestionDTO(firstQuestion, 1, TOTAL_QUESTIONS);
+    return toQuestionDTO(firstQuestion, 1, totalQuestions);
   }
 
   @Override
@@ -68,9 +75,7 @@ public class QuizServiceImpl implements IQuizService {
       );
     }
 
-    NewsVerification nextQuestion = newsVerificationRepository
-      .findRandomNews()
-      .orElseThrow(() -> new IllegalStateException("No hay noticias disponibles"));
+    NewsVerification nextQuestion = findNextQuestion(session);
 
     quizSessionRepository.save(session);
 
@@ -118,5 +123,19 @@ public class QuizServiceImpl implements IQuizService {
   private User getOrCreateUser(Long telegramId) {
     return userRepository.getByTelegramId(telegramId)
       .orElseGet(() -> userRepository.save(User.createNewTelegramUser(telegramId)));
+  }
+
+  private NewsVerification findNextQuestion(QuizSession session) {
+    List<Long> answeredNewsIds = quizAnswerRepository.findBySessionId(session.getId()).stream()
+      .map(answer -> answer.getNews().getId())
+      .toList();
+
+    if (answeredNewsIds.isEmpty()) {
+      return newsVerificationRepository.findRandomNews()
+        .orElseThrow(() -> new IllegalStateException("No hay noticias disponibles"));
+    }
+
+    return newsVerificationRepository.findRandomNewsExcluding(answeredNewsIds)
+      .orElseThrow(() -> new IllegalStateException("No hay mas noticias disponibles para el cuestionario"));
   }
 }

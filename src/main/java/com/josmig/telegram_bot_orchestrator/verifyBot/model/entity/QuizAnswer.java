@@ -48,6 +48,7 @@ public class QuizAnswer {
     quizAnswer.news = news;
     quizAnswer.answeredAt = now;
     quizAnswer.userAnswer = userAnswer;
+    quizAnswer.isCorrect = userAnswer == news.isRealNews();
     return quizAnswer;
   }
 }

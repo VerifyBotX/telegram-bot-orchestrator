@@ -25,7 +25,8 @@ public class CallbackResolver {
 
   private CommandHandler getHandlerByCallback(String callback) {
     return handlers.stream()
-      .filter(h -> h.operatedCallBackQuery().contains(callback))
+      .filter(h -> h.operatedCallBackQuery().stream()
+        .anyMatch(operatedCallback -> callback.equals(operatedCallback) || callback.startsWith(operatedCallback)))
       .findAny()
       .orElseThrow(() -> {
         logger.error("No se encontró handler para callback: {}", callback);
