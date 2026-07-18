@@ -12,4 +12,6 @@ import org.springframework.stereotype.Component;
 public class BotConfiguration {
   private String name;
   private String token;
+  private String mediaTextExtractorUrl;
+  private String newsVerificationUrl;
 }
