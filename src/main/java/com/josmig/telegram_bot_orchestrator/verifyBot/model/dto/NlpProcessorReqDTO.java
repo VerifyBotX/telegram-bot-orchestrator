@@ -12,7 +12,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class NlpProcessorReqDTO {
 
-  @JsonProperty("news")
+  @JsonProperty("noticia")
   private String news;
-  // private String username;
 }
