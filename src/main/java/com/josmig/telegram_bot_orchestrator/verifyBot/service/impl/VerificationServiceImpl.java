@@ -7,6 +7,7 @@ import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.NlpProcessorResD
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.NlpWrapperDTO;
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.VerificationResultDTO;
 import com.josmig.telegram_bot_orchestrator.verifyBot.service.IVerificationService;
+import com.josmig.telegram_bot_orchestrator.verifyBot.exception.NonPoliticalNewsException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -44,10 +45,25 @@ public class VerificationServiceImpl implements IVerificationService {
 
   private VerificationResultDTO verifyExtractedText(String text) {
     NlpWrapperDTO response = newsVerificationClient.verifyNews(text);
+
+    if (!Boolean.TRUE.equals(response.getEsPoliticaPeruana())) {
+      throw new NonPoliticalNewsException(
+              response.getMensaje() != null
+                      ? response.getMensaje()
+                      : "La noticia no corresponde al ámbito político peruano, ingrese otra noticia."
+      );
+    }
+
+    if (response.getResult() == null) {
+      throw new IllegalStateException(
+              "El servicio de verificación no devolvió resultado"
+      );
+    }
+
     return new VerificationResultDTO(
-      text,
-      response,
-      isRealNews(response.getResult())
+            text,
+            response,
+            isRealNews(response.getResult())
     );
   }
 

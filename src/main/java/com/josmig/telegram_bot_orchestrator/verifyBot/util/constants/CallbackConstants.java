@@ -17,6 +17,7 @@ public class CallbackConstants {
   public static final String GUIDE_2 = "GUIDE_2";
   public static final String GUIDE_3 = "GUIDE_3";
   public static final String GUIDE_4 = "GUIDE_4";
+  public static final String GUIDE_5 = "GUIDE_5";
   public static final String GUIDE_PREFIX = "GUIDE_";
 
   // CALLBACKS SURVEY

@@ -16,7 +16,7 @@ public class VerifyMessageBuilder {
   public SendMessage buildVerifyMessage(Long telegramId) {
     return TelegramMessageBuilder.forUser(String.valueOf(telegramId))
       .withText("""
-        Enviame la noticia que quieres verificar.
+        Enviame la noticia del ámbito político peruano que desees verificar.
 
         Puedes mandar texto, una imagen o un audio con la noticia.
         """)
@@ -71,6 +71,13 @@ public class VerifyMessageBuilder {
       .withText("No pude verificar la noticia por ahora. " + detail)
       .withReplyMarkup(MenuBuilder.backToMainMenuButton())
       .build();
+  }
+
+  public SendMessage buildNotPoliticalMessage(Long telegramId, String detail) {
+    return TelegramMessageBuilder.forUser(String.valueOf(telegramId))
+            .withText("🚫 *NOTICIA NO VÁLIDA PARA VERIFICACIÓN*\n\n" + detail)
+            .withReplyMarkup(MenuBuilder.backToMainMenuButton())
+            .build();
   }
 
   public SendMessage buildUnsupportedMediaMessage(Long telegramId) {

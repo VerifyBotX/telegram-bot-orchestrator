@@ -24,8 +24,17 @@ public class NewsVerificationClient {
         NlpWrapperDTO.class
       );
 
-      if (response == null || response.getResult() == null) {
-        throw new IllegalStateException("El servicio de verificacion no devolvio resultado");
+      if (response == null) {
+        throw new IllegalStateException(
+                "El servicio de verificacion no devolvio respuesta"
+        );
+      }
+
+      if (Boolean.TRUE.equals(response.getEsPoliticaPeruana())
+              && response.getResult() == null) {
+        throw new IllegalStateException(
+                "El servicio de verificacion no devolvio resultado"
+        );
       }
       return response;
     } catch (Exception e) {

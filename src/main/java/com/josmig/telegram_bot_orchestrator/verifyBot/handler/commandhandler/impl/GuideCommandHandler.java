@@ -5,6 +5,7 @@ import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.Call
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_2;
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_3;
 import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_4;
+import static com.josmig.telegram_bot_orchestrator.verifyBot.util.constants.CallbackConstants.GUIDE_5;
 
 import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
 import com.josmig.telegram_bot_orchestrator.verifyBot.messages.GuideMessageProvider;
@@ -46,6 +47,11 @@ public class GuideCommandHandler implements CommandHandler {
 
   @Override
   public List<String> operatedCallBackQuery() {
-    return List.of(GUIDE_1, GUIDE_2, GUIDE_3, GUIDE_4);
+    return List.of(
+            GUIDE_1,
+            GUIDE_2,
+            GUIDE_3,
+            GUIDE_4,
+            GUIDE_5);
   }
 }

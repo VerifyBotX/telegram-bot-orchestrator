@@ -14,4 +14,8 @@ public class NlpWrapperDTO {
 
   @JsonProperty("resultado")
   private NlpProcessorResDTO result;
+  @JsonProperty("esPoliticaPeruana")
+  private Boolean esPoliticaPeruana;
+  @JsonProperty("mensaje")
+  private String mensaje;
 }

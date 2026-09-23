@@ -8,6 +8,7 @@ import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.VerificationResu
 import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
 import com.josmig.telegram_bot_orchestrator.verifyBot.service.IUserService;
 import com.josmig.telegram_bot_orchestrator.verifyBot.service.IVerificationService;
+import com.josmig.telegram_bot_orchestrator.verifyBot.exception.NonPoliticalNewsException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,14 +41,61 @@ public class VerificationCommandHandler implements CommandHandler {
       userService.updateState(telegramId, UserStateEnum.START);
       messages.add(verifyMessageBuilder.buildResultMessage(telegramId, result));
       return messages;
+    } catch (NonPoliticalNewsException ex) {
+      log.info(
+              "[VerificationHandler] Noticia no política para usuario {}",
+              telegramId
+      );
+
+      userService.updateState(
+              telegramId,
+              UserStateEnum.START
+      );
+
+      return List.of(
+              verifyMessageBuilder.buildNotPoliticalMessage(
+                      telegramId,
+                      ex.getMessage()
+              )
+      );
+
     } catch (IllegalArgumentException | IllegalStateException ex) {
-      log.warn("[VerificationHandler] No se pudo verificar noticia para usuario {}: {}", telegramId, ex.getMessage());
-      userService.updateState(telegramId, UserStateEnum.START);
-      return List.of(verifyMessageBuilder.buildErrorMessage(telegramId, ex.getMessage()));
+      log.warn(
+              "[VerificationHandler] No se pudo verificar noticia para usuario {}: {}",
+              telegramId,
+              ex.getMessage()
+      );
+
+      userService.updateState(
+              telegramId,
+              UserStateEnum.START
+      );
+
+      return List.of(
+              verifyMessageBuilder.buildErrorMessage(
+                      telegramId,
+                      ex.getMessage()
+              )
+      );
+
     } catch (RuntimeException ex) {
-      log.error("[VerificationHandler] Error verificando noticia para usuario {}", telegramId, ex);
-      userService.updateState(telegramId, UserStateEnum.START);
-      return List.of(verifyMessageBuilder.buildErrorMessage(telegramId, "Intentalo nuevamente en unos minutos."));
+      log.error(
+              "[VerificationHandler] Error verificando noticia para usuario {}",
+              telegramId,
+              ex
+      );
+
+      userService.updateState(
+              telegramId,
+              UserStateEnum.START
+      );
+
+      return List.of(
+              verifyMessageBuilder.buildErrorMessage(
+                      telegramId,
+                      "Intentalo nuevamente en unos minutos."
+              )
+      );
     }
   }
 

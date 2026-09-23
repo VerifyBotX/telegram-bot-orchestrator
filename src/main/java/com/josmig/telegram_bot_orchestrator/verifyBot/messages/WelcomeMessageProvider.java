@@ -21,7 +21,7 @@ public class WelcomeMessageProvider {
     SendMessage welcome = TelegramMessageBuilder.forUser(String.valueOf(telegramId))
       .withText("""
         👋¡Hola! Soy VerifyBot 📰🤖
-        ¡Aquí para ayudarte a verificar noticias!
+        ¡Estoy aquí para ayudarte a verificar la veracidad de noticias del ámbito político peruano!
         """)
       .build();
     return List.of(welcome, buildMenuMessage(telegramId));

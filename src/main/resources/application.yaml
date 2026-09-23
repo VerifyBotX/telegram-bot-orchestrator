@@ -3,7 +3,7 @@ spring:
     name: telegram-bot-orchestrator
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5431/verifybot-db
+    url: jdbc:postgresql://localhost:5431/telegrambot-db
     username: userbot
     password: passbot
   jpa:
@@ -22,4 +22,4 @@ verify-bot:
   name: VerifyBot
   token: 7056650078:AAENgEaGmyenNMnYoyLOSf56bZsm9sXm3F4
   media-text-extractor-url: http://127.0.0.1:2030
-  news-verification-url: http://127.0.0.1:8000/verification/v1
+  news-verification-url: http://127.0.0.1:8000/verification/v1/
