@@ -14,10 +14,6 @@ public class TelegramMessageBuilder {
     this.message.setParseMode(ParseMode.MARKDOWN);
   }
 
-  public static TelegramMessageBuilder forChatId(String chatId) {
-    return new TelegramMessageBuilder(chatId);
-  }
-
   public static TelegramMessageBuilder forUser(String chatId) {
     return new TelegramMessageBuilder(String.valueOf(chatId));
   }
@@ -29,21 +25,6 @@ public class TelegramMessageBuilder {
 
   public TelegramMessageBuilder withReplyMarkup(ReplyKeyboard replyKeyboard) {
     this.message.setReplyMarkup(replyKeyboard);
-    return this;
-  }
-
-  public TelegramMessageBuilder disableWebPagePreview(boolean disable) {
-    this.message.setDisableWebPagePreview(disable);
-    return this;
-  }
-
-  public TelegramMessageBuilder disableNotification(boolean disable) {
-    this.message.setDisableNotification(disable);
-    return this;
-  }
-
-  public TelegramMessageBuilder replyToMessageId(Integer messageId) {
-    this.message.setReplyToMessageId(messageId);
     return this;
   }
 
