@@ -7,7 +7,6 @@ import com.josmig.telegram_bot_orchestrator.verifyBot.resolver.MessageResolver;
 import java.io.Serializable;
 import java.util.List;
 
-import com.josmig.telegram_bot_orchestrator.verifyBot.service.IUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
@@ -17,7 +16,6 @@ import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
 public class TextUpdateHandler implements UpdateHandler {
 
   private final MessageResolver messageResolver;
-  private final IUserService userService;
 
   @Override
   public boolean supports(ProcessedUpdate update) {
@@ -25,10 +23,10 @@ public class TextUpdateHandler implements UpdateHandler {
   }
 
   @Override
-  public List<PartialBotApiMethod<? extends Serializable>> handle(ProcessedUpdate update) {
-    Long chatId = update.getChatId();
-    String messageText = update.getText();
-    var user = userService.findOrCreateUser(chatId);
-    return messageResolver.resolveMessage(user, messageText);
+  public List<PartialBotApiMethod<?>> handle(ProcessedUpdate update) {
+    return messageResolver.resolveMessage(
+            update.getChatId(),
+            update.getText()
+    );
   }
 }
