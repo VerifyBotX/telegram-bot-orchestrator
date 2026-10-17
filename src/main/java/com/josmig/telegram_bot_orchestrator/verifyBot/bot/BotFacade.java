@@ -16,7 +16,7 @@ public class BotFacade {
   private final TelegramBotHandler handler;
 
   public List<PartialBotApiMethod<?>> processUpdate(Update update) {
-    log.info("Procesando nueva actualizacion...");
+    log.info("Procesando nueva noticia a verificar...");
     return handler.processMessage(update);
   }
 }

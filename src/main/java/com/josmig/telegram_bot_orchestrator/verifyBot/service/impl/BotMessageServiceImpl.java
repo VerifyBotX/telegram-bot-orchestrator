@@ -19,22 +19,9 @@ public class BotMessageServiceImpl implements BotMessageService {
 
   @Override
   public SendMessage processMessage(Long chatId, String message) {
-    if (message == null || message.isBlank()) {
-      return buildMessage(
-        chatId,
-        "Ingresa una noticia con texto para verificar."
-      );
-    }
-
     try {
-      var verificationResult = verificationService.verify(message);
-
-      String response = switch (verificationResult) {
-        case REAL -> "✅ La noticia parece verdadera.";
-        case FAKE -> "❌ La noticia parece falsa.";
-      };
-
-      return buildMessage(chatId, response);
+      var newsValidationResult = verificationService.verify(message);
+      return buildMessage(chatId, buildMessage(newsValidationResult));
     } catch (NewsVerificationException e) {
       log.error("Error al verificar la noticia para el chatId: {}", chatId, e);
 
@@ -49,12 +36,15 @@ public class BotMessageServiceImpl implements BotMessageService {
   public List<PartialBotApiMethod<?>> sendWelcomeMessage(String chatId) {
     SendMessage welcome = SendMessage.builder()
       .chatId(chatId)
-      .text("¡Bienvenido a VerifyBot! 📰🤖")
+      .text("\uD83D\uDC4B ¡Hola! Soy VerifyBot \uD83E\uDD16\uD83D\uDCF0")
       .build();
 
     SendMessage instructions = SendMessage.builder()
       .chatId(chatId)
-      .text("Envíame una noticia para verificarla.")
+      .text("""
+        \uD83D\uDD0E Estoy aquí para ayudarte a verificar la veracidad de noticias del ámbito político peruano \uD83C\uDDF5\uD83C\uDDEA\uD83C\uDFDB\uFE0F
+        Envíame una noticia para verificarla.
+        """)
       .build();
 
     return List.of(welcome, instructions);
@@ -65,5 +55,18 @@ public class BotMessageServiceImpl implements BotMessageService {
       .chatId(chatId)
       .text(text)
       .build();
+  }
+
+  private String buildMessage(boolean isValid) {
+    String messageResultValidation = isValid
+      ? "✅ La noticia parece verdadera.\n"
+      : "\uD83D\uDEA8 La noticia parece ser FALSA.\n";
+
+    return "\uD83E\uDD16 Resultado de la verificación\n"
+      + messageResultValidation
+      + "\uD83E\uDDE0 Este resultado fue obtenido mediante nuestro modelo de clasificación de noticias.\n"
+      + "──────────────────────────\n"
+      + "\uD83D\uDD04 ¿Quieres verificar otra noticia?\n"
+      + "\uD83D\uDCF0 ¡Envíamela cuando quieras!";
   }
 }

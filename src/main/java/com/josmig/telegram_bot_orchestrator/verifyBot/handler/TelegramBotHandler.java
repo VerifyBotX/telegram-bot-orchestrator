@@ -18,17 +18,13 @@ public class TelegramBotHandler {
   private final BotMessageService botMessageService;
 
   public List<PartialBotApiMethod<?>> processMessage(Update update) {
-    if (!update.hasMessage()) {
-      return null;
-    }
-
     var telegramMessage = update.getMessage();
     var chatId = telegramMessage.getChatId();
 
     if (!telegramMessage.hasText()) {
       return Collections.singletonList(SendMessage.builder()
         .chatId(chatId)
-        .text("VerifyBot solo admite noticias en formato de texto.")
+        .text("⚠\uFE0F VerifyBot solo admite noticias en formato de texto.")
         .build());
     }
 
