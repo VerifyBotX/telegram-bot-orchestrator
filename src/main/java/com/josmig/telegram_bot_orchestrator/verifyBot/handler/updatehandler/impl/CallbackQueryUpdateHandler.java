@@ -25,7 +25,7 @@ public class CallbackQueryUpdateHandler implements UpdateHandler {
   }
 
   @Override
-  public List<PartialBotApiMethod<? extends Serializable>> handle(ProcessedUpdate update) {
+  public List<PartialBotApiMethod<?>> handle(ProcessedUpdate update) {
     return callbackResolver.resolveCallback(update);
   }
 }
