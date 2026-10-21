@@ -57,16 +57,21 @@ public class BotMessageServiceImpl implements BotMessageService {
       .build();
   }
 
-  private String buildMessage(boolean isValid) {
-    String messageResultValidation = isValid
-      ? "✅ La noticia parece verdadera.\n"
-      : "\uD83D\uDEA8 La noticia parece ser FALSA.\n";
+  private String buildMessage(boolean isReal) {
+    String result = isReal
+      ? "✅ La noticia parece VERDADERA."
+      : "🚨 La noticia parece FALSA</b>.";
 
-    return "\uD83E\uDD16 Resultado de la verificación\n"
-      + messageResultValidation
-      + "\uD83E\uDDE0 Este resultado fue obtenido mediante nuestro modelo de clasificación de noticias.\n"
-      + "──────────────────────────\n"
-      + "\uD83D\uDD04 ¿Quieres verificar otra noticia?\n"
-      + "\uD83D\uDCF0 ¡Envíamela cuando quieras!";
+    return """
+      🤖 Resultado de la verificación
+
+      %s
+
+      🧠 Este resultado fue obtenido mediante nuestro
+      modelo de clasificación de noticias.
+
+      🔄 ¿Quieres verificar otra noticia?
+      📰 ¡Envíamela cuando quieras!
+      """.formatted(result);
   }
 }
