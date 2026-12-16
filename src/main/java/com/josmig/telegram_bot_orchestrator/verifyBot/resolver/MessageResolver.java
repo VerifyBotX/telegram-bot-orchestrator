@@ -1,38 +1,40 @@
 package com.josmig.telegram_bot_orchestrator.verifyBot.resolver;
 
-import com.josmig.telegram_bot_orchestrator.verifyBot.handler.commandhandler.CommandHandler;
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.dto.UserDTO;
-import com.josmig.telegram_bot_orchestrator.verifyBot.model.enums.UserStateEnum;
+import com.josmig.telegram_bot_orchestrator.verifyBot.service.BotMessageService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.PartialBotApiMethod;
+import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class MessageResolver {
 
-  private final List<CommandHandler> handlers;
+  private final BotMessageService botMessageService;
 
-  public List<PartialBotApiMethod<?>> resolveMessage(UserDTO user, String message) {
-    var telegramId = user.telegramId();
-    UserStateEnum stateEnum = user.currentState();
+  public List<PartialBotApiMethod<?>> resolveMessage(
+          Long chatId,
+          String message) {
 
-    log.info("[MessageResolver] Resolviendo mensaje '{}' en estado '{}', usuario: {}",
-      message, stateEnum, telegramId);
+    log.info(
+            "[MessageResolver] Procesando mensaje para chatId: {}",
+            chatId
+    );
 
-    return getHandlerByState(stateEnum).handle(telegramId, message);
-  }
+    if ("/start".equals(message.trim())) {
+      return botMessageService.sendWelcomeMessage(
+              chatId.toString()
+      );
+    }
 
-  private CommandHandler getHandlerByState(UserStateEnum stateEnum) {
-    return handlers.stream()
-      .filter(h -> h.operatedBotState() == stateEnum)
-      .findAny()
-      .orElseThrow(() -> {
-        log.error("[MessageResolver] No se encontró handler para estado: {}", stateEnum);
-        return new UnsupportedOperationException("Estado no soportado: " + stateEnum);
-      });
+    SendMessage response = botMessageService.processMessage(
+            chatId,
+            message
+    );
+
+    return List.of(response);
   }
 }
